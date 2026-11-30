@@ -1,0 +1,1604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESTATRA | Intelligent Real Estate</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --black: #09090c;
+    --panel: #121218;
+    --panel2: #191920;
+    --grey: #85858f;
+    --white: #f5f5f7;
+    --magenta: #e333ae;
+    --border: #292932;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9,9,12,.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--magenta);
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: #b5b5bd;
+    font-size: 13px;
+}
+
+.navlinks a:hover {
+    color: var(--magenta);
+}
+
+.navbutton {
+    background: var(--magenta);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.hero {
+    min-height: 590px;
+    padding: 110px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+    radial-gradient(ellipse at 80% 40%, rgba(227,51,174,.14), transparent 48%),
+    linear-gradient(120deg,#09090c,#111018);
+}
+
+.tag {
+    color: var(--magenta);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,7vw,83px);
+    font-weight: 900;
+    line-height: 1.05;
+    max-width: 850px;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    color: var(--magenta);
+}
+
+.hero p {
+    color: #aaaab4;
+    margin-top: 25px;
+    line-height: 1.8;
+    max-width: 570px;
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: var(--magenta);
+    color: white;
+    padding: 16px 26px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid #454550;
+    color: white;
+    padding: 16px 26px;
+    border-radius: 5px;
+}
+
+.primary-btn:hover,
+.navbutton:hover {
+    background: #bd258f;
+}
+
+.secondary-btn:hover {
+    border-color: var(--magenta);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    max-width: 650px;
+    margin-top: 65px;
+    gap: 20px;
+}
+
+.stat strong {
+    font-size: 25px;
+    display: block;
+}
+
+.stat span {
+    color: var(--grey);
+    font-size: 12px;
+}
+
+section {
+    padding: 85px 9%;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.section-head h2 {
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+
+.section-head p {
+    color: var(--grey);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.search-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.search-panel input,
+.search-panel select {
+    background: #202027;
+    border: 1px solid #34343e;
+    padding: 15px;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+    min-width: 0;
+}
+
+.search-panel input:focus,
+.search-panel select:focus {
+    border-color: var(--magenta);
+}
+
+.search-panel select option {
+    background: #191920;
+}
+
+.properties {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 23px;
+}
+
+.property-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.property-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--magenta);
+}
+
+.property-image {
+    height: 205px;
+    position: relative;
+    background: #222;
+    overflow: hidden;
+}
+
+.property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.75);
+    transition: .4s;
+}
+
+.property-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(.95);
+}
+
+.available {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--magenta);
+    color: white;
+    font-size: 10px;
+    padding: 7px 11px;
+    border-radius: 3px;
+    font-weight: 800;
+}
+
+.property-info {
+    padding: 20px;
+}
+
+.property-info h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.location {
+    color: var(--grey);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: #b5b5bf;
+    font-size: 11px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 19px;
+    gap: 10px;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--magenta);
+}
+
+.view-btn {
+    background: transparent;
+    border: 1px solid #454550;
+    padding: 9px 13px;
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.view-btn:hover {
+    background: var(--magenta);
+    border-color: var(--magenta);
+}
+
+.empty {
+    grid-column: 1/-1;
+    text-align: center;
+    color: var(--grey);
+    padding: 50px 15px;
+    background: var(--panel);
+    border-radius: 8px;
+}
+
+/* TACTICAL */
+
+.tactical-section {
+    background: #101015;
+}
+
+.tactical-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.tactical-description h2 {
+    font-size: 43px;
+    margin: 15px 0;
+}
+
+.tactical-description h2 span {
+    color: var(--magenta);
+}
+
+.tactical-description p {
+    color: #aaaab4;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.tactical-features {
+    margin-top: 25px;
+    display: grid;
+    gap: 15px;
+    color: #c8c8d0;
+    font-size: 13px;
+}
+
+.tactical-features div::before {
+    content: "◆";
+    color: var(--magenta);
+    margin-right: 12px;
+}
+
+.chatbox {
+    background: #17171e;
+    border: 1px solid #353540;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,.35);
+}
+
+.chat-header {
+    padding: 20px;
+    border-bottom: 1px solid #34343e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bot-identity {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.bot-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: var(--magenta);
+    font-weight: 900;
+}
+
+.bot-identity strong {
+    display: block;
+    letter-spacing: 1px;
+}
+
+.bot-identity small {
+    color: #92929d;
+    font-size: 10px;
+}
+
+.online {
+    color: #53d99a;
+    font-size: 10px;
+}
+
+.chat-messages {
+    height: 350px;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    padding: 13px 15px;
+    border-radius: 8px;
+    max-width: 90%;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.bot-message {
+    background: #25252e;
+    align-self: flex-start;
+    color: #e4e4e9;
+}
+
+.user-message {
+    background: #822368;
+    align-self: flex-end;
+    color: white;
+}
+
+.chat-input-area {
+    padding: 15px;
+    border-top: 1px solid #34343e;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    background: #25252e;
+    border: 1px solid #393943;
+    color: white;
+    padding: 13px;
+    border-radius: 5px;
+    outline: none;
+}
+
+.chat-input-area input:focus {
+    border-color: var(--magenta);
+}
+
+.send-btn {
+    background: var(--magenta);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0 19px;
+    font-weight: 800;
+}
+
+.suggestions {
+    padding: 0 15px 15px;
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.suggestions button {
+    background: #25252e;
+    color: #c8c8d0;
+    border: 1px solid #393943;
+    padding: 7px 10px;
+    font-size: 10px;
+    border-radius: 20px;
+}
+
+.suggestions button:hover {
+    border-color: var(--magenta);
+    color: white;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.about-text p {
+    color: #aaaab4;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.team-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 23px 12px;
+    text-align: center;
+}
+
+.team-avatar {
+    width: 48px;
+    height: 48px;
+    background: #33202f;
+    color: var(--magenta);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    margin: auto auto 15px;
+    font-weight: 900;
+}
+
+.team-card strong {
+    display: block;
+    font-size: 13px;
+}
+
+.team-card small {
+    color: var(--grey);
+    font-size: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: var(--grey);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+footer .logo {
+    font-size: 22px;
+}
+
+/* DETAILS MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0,0,0,.85);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #17171e;
+    border: 1px solid #454550;
+    border-radius: 10px;
+    max-width: 480px;
+    width: 100%;
+    padding: 28px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: var(--magenta);
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: #c0c0c9;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .properties {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .search-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tactical-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    .navlinks {
+        display: none;
+    }
+
+    .hero {
+        padding: 90px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .properties {
+        grid-template-columns: 1fr;
+    }
+
+    .search-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(3,1fr);
+        gap: 8px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 30px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#" class="logo">ESTA<span>TRA.</span></a>
+
+    <div class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#tactical">Tactical AI</a>
+        <a href="#about">About</a>
+    </div>
+
+    <button class="navbutton"
+    onclick="document.getElementById('properties').scrollIntoView()">
+        Explore Land
+    </button>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="tag">THE FUTURE OF REAL ESTATE</div>
+
+    <h1>
+        Find Your Land.<br>
+        <span>Know Its Worth.</span>
+    </h1>
+
+    <p>
+        Discover land opportunities across Nepal with ESTATRA.
+        Explore properties, compare prices and let TACTICAL
+        help you find exactly what you are looking for.
+    </p>
+
+    <div class="hero-actions">
+        <button class="primary-btn"
+        onclick="document.getElementById('properties').scrollIntoView()">
+            Explore Properties →
+        </button>
+
+        <button class="secondary-btn"
+        onclick="document.getElementById('tactical').scrollIntoView()">
+            Talk to TACTICAL
+        </button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalCount">08</strong>
+            <span>DEMO LISTINGS</span>
+        </div>
+
+        <div class="stat">
+            <strong>24/7</strong>
+            <span>AI ASSISTANCE</span>
+        </div>
+
+        <div class="stat">
+            <strong>01</strong>
+            <span>SMART PLATFORM</span>
+        </div>
+    </div>
+</header>
+
+<!-- PROPERTIES -->
+
+<section id="properties">
+
+    <div class="section-head">
+        <div>
+            <div class="tag">PROPERTY DISCOVERY</div>
+            <h2>Explore Available Land</h2>
+            <p>Discover properties and compare their asking prices.</p>
+        </div>
+    </div>
+
+    <div class="search-panel">
+
+        <input type="text" id="searchInput"
+        placeholder="Search location, district or sector...">
+
+        <select id="districtFilter">
+            <option value="">All districts</option>
+            <option value="Kathmandu">Kathmandu</option>
+            <option value="Lalitpur">Lalitpur</option>
+            <option value="Bhaktapur">Bhaktapur</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="">Sort by price</option>
+            <option value="low">Lowest first</option>
+            <option value="high">Highest first</option>
+        </select>
+
+        <button class="primary-btn" onclick="filterProperties()">
+            Search
+        </button>
+
+    </div>
+
+    <div class="properties" id="propertyGrid"></div>
+
+</section>
+
+<!-- TACTICAL -->
+
+<section class="tactical-section" id="tactical">
+
+    <div class="tactical-container">
+
+        <div class="tactical-description">
+
+            <div class="tag">ESTATRA INTELLIGENCE SYSTEM</div>
+
+            <h2>Meet <span>TACTICAL.</span></h2>
+
+            <p>
+                Not just another chatbot. TACTICAL is your
+                property discovery assistant, designed to help
+                you navigate available land listings, understand
+                asking prices and identify suitable opportunities.
+            </p>
+
+            <div class="tactical-features">
+                <div>Location-based property search</div>
+                <div>Land price and area information</div>
+                <div>Budget-based property discovery</div>
+                <div>Property comparison</div>
+                <div>Instant listing assistance</div>
+            </div>
+
+        </div>
+
+        <div class="chatbox">
+
+            <div class="chat-header">
+
+                <div class="bot-identity">
+                    <div class="bot-icon">T.</div>
+
+                    <div>
+                        <strong>TACTICAL</strong>
+                        <small>ESTATRA PROPERTY INTELLIGENCE</small>
+                    </div>
+                </div>
+
+                <span class="online">● ONLINE</span>
+
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="message bot-message">
+                    Welcome to ESTATRA. I am TACTICAL.
+
+                    Tell me the location, sector, district or
+                    budget you have in mind.
+
+                    I will search our available property listings
+                    and provide matching results.
+                </div>
+
+            </div>
+
+            <div class="chat-input-area">
+
+                <input type="text" id="chatInput"
+                placeholder="Ask TACTICAL anything..."
+                onkeydown="if(event.key==='Enter') sendMessage()">
+
+                <button class="send-btn" onclick="sendMessage()">
+                    SEND
+                </button>
+
+            </div>
+
+            <div class="suggestions">
+                <button onclick="ask('Show me land in Kathmandu')">
+                    Kathmandu
+                </button>
+
+                <button onclick="ask('Find the cheapest land')">
+                    Cheapest land
+                </button>
+
+                <button onclick="ask('Show land under 2 crore')">
+                    Under 2 crore
+                </button>
+
+                <button onclick="ask('Compare all properties')">
+                    Compare land
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="about-grid">
+
+        <div class="about-text">
+
+            <div class="tag">THE PEOPLE BEHIND ESTATRA</div>
+
+            <h2>Built With Vision.<br>Driven By Innovation.</h2>
+
+            <p>
+                ESTATRA is a student-developed real estate
+                technology concept designed to simplify land
+                discovery through an integrated marketplace
+                and intelligent chatbot.
+            </p>
+
+            <p>
+                Our goal is to demonstrate how technology
+                and intelligent search systems can improve
+                the way people explore property opportunities.
+            </p>
+
+        </div>
+
+        <div class="team">
+
+            <div class="team-card">
+                <div class="team-avatar">P</div>
+                <strong>Prashob</strong>
+                <small>FOUNDER & PROJECT LEAD</small>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">A</div>
+                <strong>Aarav</strong>
+                <small>TEAM MEMBER</small>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">A</div>
+                <strong>Ankit</strong>
+                <small>TEAM MEMBER</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        <div class="logo">ESTA<span style="color:#e333ae">TRA.</span></div>
+        <p>Property. Intelligence. Precision.</p>
+    </div>
+
+    <p>
+        © 2026 ESTATRA. Academic Project.<br>
+        Developed by Prashob, Aarav & Ankit.
+        All property listings are illustrative demonstrations.
+    </p>
+
+</footer>
+
+<!-- PROPERTY DETAILS MODAL -->
+
+<div class="modal" id="propertyModal"
+onclick="if(event.target===this) closeModal()">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal()">×</button>
+
+        <div class="tag">PROPERTY INFORMATION</div>
+
+        <h2 id="modalTitle">Property</h2>
+
+        <p id="modalDetails"></p>
+
+        <br>
+
+        <button class="primary-btn" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ==========================================
+   ESTATRA PROPERTY DATABASE
+
+   These are fictional demonstration listings.
+   Replace them with verified real listings
+   when developing an actual marketplace.
+========================================== */
+
+const properties = [
+
+{
+id:1,
+name:"Premium Residential Plot",
+location:"Budhanilkantha",
+district:"Kathmandu",
+sector:"Sector 4",
+area:5,
+unit:"Aana",
+price:9500000,
+road:"20 ft road",
+description:"Residential plot in Budhanilkantha with road access.",
+image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+},
+
+{
+id:2,
+name:"Prime Residential Land",
+location:"Bhaisepati",
+district:"Lalitpur",
+sector:"Sector 2",
+area:8,
+unit:"Aana",
+price:16000000,
+road:"24 ft road",
+description:"Residential land in Bhaisepati, Lalitpur.",
+image:"https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?w=800"
+},
+
+{
+id:3,
+name:"Affordable Housing Plot",
+location:"Imadol",
+district:"Lalitpur",
+sector:"Sector 1",
+area:4,
+unit:"Aana",
+price:7200000,
+road:"13 ft road",
+description:"Affordable land suitable for a residential house.",
+image:"https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800"
+},
+
+{
+id:4,
+name:"Corner Residential Plot",
+location:"Tokha",
+district:"Kathmandu",
+sector:"Sector 3",
+area:6,
+unit:"Aana",
+price:11000000,
+road:"20 ft road",
+description:"Corner plot with good residential potential.",
+image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800"
+},
+
+{
+id:5,
+name:"Residential Land",
+location:"Suryabinayak",
+district:"Bhaktapur",
+sector:"Sector 5",
+area:5,
+unit:"Aana",
+price:6500000,
+road:"16 ft road",
+description:"Residential land in Suryabinayak.",
+image:"https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800"
+},
+
+{
+id:6,
+name:"Premium Housing Land",
+location:"Maharajgunj",
+district:"Kathmandu",
+sector:"Sector 6",
+area:10,
+unit:"Aana",
+price:25000000,
+road:"26 ft road",
+description:"Larger residential plot in Maharajgunj.",
+image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+},
+
+{
+id:7,
+name:"Residential Plot",
+location:"Kausaltar",
+district:"Bhaktapur",
+sector:"Sector 2",
+area:4,
+unit:"Aana",
+price:5800000,
+road:"13 ft road",
+description:"Residential plot in Kausaltar.",
+image:"https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800"
+},
+
+{
+id:8,
+name:"Modern Residential Land",
+location:"Dhapakhel",
+district:"Lalitpur",
+sector:"Sector 7",
+area:7,
+unit:"Aana",
+price:12500000,
+road:"20 ft road",
+description:"Residential land in Dhapakhel.",
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+}
+
+];
+
+
+/* ==========================================
+   PRICE FORMATTER
+========================================== */
+
+function formatPrice(price) {
+
+    if(price >= 10000000) {
+        return "Rs. " + (price/10000000).toFixed(2) + " Crore";
+    }
+
+    if(price >= 100000) {
+        return "Rs. " + (price/100000).toFixed(2) + " Lakh";
+    }
+
+    return "Rs. " + price.toLocaleString("en-IN");
+
+}
+
+
+/* ==========================================
+   DISPLAY PROPERTY CARDS
+========================================== */
+
+function displayProperties(list) {
+
+    const grid = document.getElementById("propertyGrid");
+
+    document.getElementById("totalCount").innerText =
+    String(list.length).padStart(2,"0");
+
+    if(list.length === 0) {
+
+        grid.innerHTML = `
+        <div class="empty">
+            <h3>No matching properties found.</h3>
+            <br>
+            <p>Try another location or change your filters.</p>
+        </div>`;
+
+        return;
+    }
+
+    grid.innerHTML = list.map(property => `
+
+        <div class="property-card">
+
+            <div class="property-image">
+
+                <img src="${property.image}"
+                alt="Illustrative land photograph"
+                onerror="this.style.display='none'">
+
+                <span class="available">DEMO LISTING</span>
+
+            </div>
+
+            <div class="property-info">
+
+                <h3>${property.name}</h3>
+
+                <div class="location">
+                    ${property.location}, ${property.district}
+                </div>
+
+                <div class="details">
+
+                    <span>${property.area} ${property.unit}</span>
+
+                    <span>${property.road}</span>
+
+                </div>
+
+                <div class="price-row">
+
+                    <div class="price">
+                        ${formatPrice(property.price)}
+                    </div>
+
+                    <button class="view-btn"
+                    onclick="showDetails(${property.id})">
+                        DETAILS →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* ==========================================
+   PROPERTY SEARCH AND FILTER
+========================================== */
+
+function filterProperties() {
+
+    const query = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+    const district = document.getElementById("districtFilter")
+    .value;
+
+    const sort = document.getElementById("sortFilter")
+    .value;
+
+    let results = properties.filter(property => {
+
+        const searchable = (
+            property.name + " " +
+            property.location + " " +
+            property.district + " " +
+            property.sector + " " +
+            property.road
+        ).toLowerCase();
+
+        return searchable.includes(query) &&
+        (!district || property.district === district);
+
+    });
+
+    if(sort === "low") {
+        results.sort((a,b) => a.price-b.price);
+    }
+
+    if(sort === "high") {
+        results.sort((a,b) => b.price-a.price);
+    }
+
+    displayProperties(results);
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("input", filterProperties);
+
+document.getElementById("districtFilter")
+.addEventListener("change", filterProperties);
+
+document.getElementById("sortFilter")
+.addEventListener("change", filterProperties);
+
+
+/* ==========================================
+   PROPERTY DETAILS
+========================================== */
+
+function showDetails(id) {
+
+    const property = properties.find(p => p.id === id);
+
+    if(!property) return;
+
+    document.getElementById("modalTitle").innerText =
+    property.name;
+
+    document.getElementById("modalDetails").innerText =
+    "Location: " + property.location +
+    "\nDistrict: " + property.district +
+    "\nSector: " + property.sector +
+    "\nArea: " + property.area + " " + property.unit +
+    "\nPrice: " + formatPrice(property.price) +
+    "\nRoad access: " + property.road +
+    "\nDescription: " + property.description +
+    "\n\nThis is a fictional demonstration listing.";
+
+    document.getElementById("propertyModal").style.display =
+    "flex";
+
+}
+
+function closeModal() {
+    document.getElementById("propertyModal").style.display =
+    "none";
+}
+
+
+/* ==========================================
+   TACTICAL CHATBOT ENGINE
+
+   Searches the local ESTATRA database.
+========================================== */
+
+function addMessage(text,type) {
+
+    const chat = document.getElementById("chatMessages");
+
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+
+    // textContent prevents user input from
+    // being interpreted as HTML.
+
+    message.textContent = text;
+
+    chat.appendChild(message);
+
+    chat.scrollTop = chat.scrollHeight;
+
+}
+
+
+function ask(text) {
+
+    document.getElementById("chatInput").value = text;
+
+    sendMessage();
+
+}
+
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+
+    const question = input.value.trim();
+
+    if(!question) return;
+
+    addMessage(question,"user-message");
+
+    input.value = "";
+
+    setTimeout(() => {
+
+        const answer = tacticalResponse(question);
+
+        addMessage(answer,"bot-message");
+
+    },400);
+
+}
+
+
+/* ==========================================
+   NATURAL LANGUAGE PROPERTY SEARCH
+========================================== */
+
+function tacticalResponse(question) {
+
+    const q = question.toLowerCase();
+
+    // GREETINGS
+
+    if(
+        q.includes("hello") ||
+        q.includes("hi") ||
+        q.includes("hey")
+    ) {
+
+        return "Greetings. I am TACTICAL, ESTATRA's property intelligence assistant. Tell me a location, district, sector or budget, and I will search our listings.";
+
+    }
+
+
+    // HELP
+
+    if(
+        q.includes("help") ||
+        q.includes("what can you do")
+    ) {
+
+        return "I can help you with:\n\n1. Searching land by location.\n2. Finding properties under a particular budget.\n3. Identifying the cheapest land.\n4. Comparing properties.\n5. Showing land area and road access.\n\nTry asking: Show me land in Lalitpur under 1 crore.";
+
+    }
+
+
+    // CHEAPEST PROPERTY
+
+    if(
+        q.includes("cheapest") ||
+        q.includes("lowest price") ||
+        q.includes("least expensive")
+    ) {
+
+        const cheapest = [...properties]
+        .sort((a,b) => a.price-b.price)[0];
+
+        return "TACTICAL PRICE ANALYSIS\n\nThe cheapest listing in our demonstration database is:\n\n" +
+        cheapest.name +
+        "\nLocation: " + cheapest.location +
+        "\nDistrict: " + cheapest.district +
+        "\nArea: " + cheapest.area + " " + cheapest.unit +
+        "\nPrice: " + formatPrice(cheapest.price) +
+        "\n\nWould you like to explore more properties?";
+
+    }
+
+
+    // MOST EXPENSIVE
+
+    if(
+        q.includes("most expensive") ||
+        q.includes("highest price")
+    ) {
+
+        const expensive = [...properties]
+        .sort((a,b) => b.price-a.price)[0];
+
+        return "HIGHEST-PRICED LISTING\n\n" +
+        expensive.location +
+        ", " + expensive.district +
+        "\nArea: " + expensive.area + " " + expensive.unit +
+        "\nPrice: " + formatPrice(expensive.price);
+
+    }
+
+
+    // COMPARE PROPERTIES
+
+    if(
+        q.includes("compare") ||
+        q.includes("comparison")
+    ) {
+
+        const sorted = [...properties]
+        .sort((a,b) => a.price-b.price);
+
+        return "PROPERTY PRICE COMPARISON\n\n" +
+        sorted.map((p,i) =>
+        (i+1) + ". " + p.location +
+        " — " + p.area + " " + p.unit +
+        " — " + formatPrice(p.price)
+        ).join("\n") +
+        "\n\nAll prices are illustrative asking prices.";
+
+    }
+
+
+    // BUDGET DETECTION
+
+    let budget = null;
+
+    const croreMatch = q.match(/(\d+(?:\.\d+)?)\s*(?:crore|cr)/);
+
+    const lakhMatch = q.match(/(\d+(?:\.\d+)?)\s*(?:lakh|lac)/);
+
+    if(croreMatch) {
+        budget = parseFloat(croreMatch[1]) * 10000000;
+    }
+    else if(lakhMatch) {
+        budget = parseFloat(lakhMatch[1]) * 100000;
+    }
+    else if(q.includes("under 1 crore")) {
+        budget = 10000000;
+    }
+
+
+    // LOCATION DETECTION
+
+    const locations = [
+        "budhanilkantha",
+        "bhaisepati",
+        "imadol",
+        "tokha",
+        "suryabinayak",
+        "maharajgunj",
+        "kausaltar",
+        "dhapakhel",
+        "kathmandu",
+        "lalitpur",
+        "bhaktapur",
+        "sector 1",
+        "sector 2",
+        "sector 3",
+        "sector 4",
+        "sector 5",
+        "sector 6",
+        "sector 7"
+    ];
+
+    const foundLocations = locations.filter(location =>
+        q.includes(location)
+    );
+
+
+    // AREA DETECTION
+
+    const areaMatch = q.match(/(\d+(?:\.\d+)?)\s*(?:aana|anna)/);
+
+    const area = areaMatch ? parseFloat(areaMatch[1]) : null;
+
+
+    // FILTER LISTINGS
+
+    let results = properties.filter(property => {
+
+        let matches = true;
+
+        if(budget !== null) {
+            matches = matches && property.price <= budget;
+        }
+
+        if(area !== null) {
+            matches = matches && property.area >= area;
+        }
+
+        if(foundLocations.length > 0) {
+
+            matches = matches && foundLocations.some(location => {
+
+                if(location.startsWith("sector")) {
+                    return property.sector.toLowerCase() === location;
+                }
+
+                return property.location.toLowerCase().includes(location) ||
+                property.district.toLowerCase().includes(location);
+
+            });
+
+        }
+
+        return matches;
+
+    });
+
+
+    // NO MATCHES
+
+    if(results.length === 0) {
+
+        return "SEARCH COMPLETED.\n\nI could not find a matching property in the current demonstration database.\n\nTry another location, increase your budget or ask me to show all available listings.";
+
+    }
+
+
+    // RESULTS
+
+    let response = "TACTICAL SEARCH REPORT\n";
+
+    response += "----------------------------\n";
+
+    response += "Matching properties: " + results.length + "\n\n";
+
+    results.forEach((p,i) => {
+
+        response +=
+        (i+1) + ". " + p.name +
+        "\nLocation: " + p.location +
+        ", " + p.district +
+        "\nSector: " + p.sector +
+        "\nArea: " + p.area + " " + p.unit +
+        "\nPrice: " + formatPrice(p.price) +
+        "\nRoad: " + p.road +
+        "\n\n";
+
+    });
+
+    response +=
+    "These are illustrative listings, not verified real-world offers.\n\nESTATRA — Property. Intelligence. Precision.";
+
+    return response;
+
+}
+
+
+/* ==========================================
+   INITIALIZE WEBSITE
+========================================== */
+
+displayProperties(properties);
+
+</script>
+
+</body>
+</html>
